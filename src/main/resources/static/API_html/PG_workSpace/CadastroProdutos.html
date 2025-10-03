@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>API_CadastroProduto</title>
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="/Components_style_css/reset.css">
+  <link rel="stylesheet" href="/Components_style_css/typograph.css">
+  <link rel="stylesheet" href="/Components_style_css/PG_workSpace/CadastroProdutos.css">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+  <!-- Script -->
+  <script src="/Components_Js/PG_workSpace/CadastroProdutos.js" defer></script>
+</head>
+<body>
+
+  <!-- Cabeçalho fixo -->
+  <div class="sticky-header">
+    <div class="header-container">
+      <p><span class="work">SpaceProduto</span></p>
+      <span class="voltar-btn-wrapper" 
+            onclick="window.location.href='http://localhost:8080/API_html/07_PG_workspace.html'" 
+            title="Voltar">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" 
+             class="voltar-btn-icon bi bi-backspace-fill" viewBox="0 0 16 16">
+          <path d="M15.683 3a2 2 0 0 0-2-2h-7.08a2 2 0 0 0-1.519.698L.241 7.35a1 1 0 0 0 0 1.302l4.843 5.65A2 2 0 0 0 6.603 15h7.08a2 2 0 0 0 2-2zM5.829 5.854a.5.5 0 1 1 .707-.708l2.147 2.147 2.146-2.147a.5.5 0 1 1 .707.708L9.39 8l2.146 2.146a.5.5 0 0 1-.707.708L8.683 8.707l-2.147 2.147a.5.5 0 0 1-.707-.708L7.976 8z"/>
+        </svg>
+      </span>
+    </div>
+  </div>
+
+  <!-- Box Central -->
+  <div class="box-container" data-aos="fade-up">
+    <div class="box-boas-vindas-produto">
+      <h2>Cadastro de Produto</h2>
+
+      <!-- Botão Categoria -->
+      <div class="botoes-acoes">
+        <button type="button" class="btn btn-primary" onclick="abrirModalCategoria()">
+          📂 Categoria
+        </button>
+      </div>
+
+      <!-- Exibição da categoria selecionada -->
+      <div id="categoria-exibida" class="categoria-selecionada">
+        <span class="placeholder">Nenhuma categoria selecionada</span>
+      </div>
+
+      <!-- Formulário de cadastro -->
+      <form id="form-produto">
+        <input type="text" id="nome-produto" name="nome-produto" class="input-produto" placeholder="Nome do produto" required>
+        <input type="text" id="preco-produto" name="preco-produto" class="input-produto" placeholder="Preço" required>
+        <textarea id="descricao-produto" name="descricao-produto" class="input-produto" placeholder="Descrição do produto" rows="4" maxlength="255"></textarea>
+        <p id="contador-descricao">0 / 255</p>
+        <input type="hidden" id="categoria" name="categoria" required>
+
+        <!-- Botões principais lado a lado -->
+        <div class="botoes-lado-a-lado">
+          
+          <button type="button" class="btn btn-secondary" id="btn-toggle-lista">📦 Mostrar Produtos</button>
+          <button type="submit" class="btn btn-primary">📄 Cadastrar</button>
+          <button type="button" class="btn btn-secondary" 
+                  onclick="window.location.href='/API_html/PG_workSpace/CadastroCategorias.html'">
+            Ir para Categoria ➡️
+          </button>
+        </div>
+      </form>
+
+      <!-- Bloco de produtos -->
+      <div id="bloco-lista-produtos" class="lista-produtos" style="display: none; margin-top: 1rem;">
+        <div class="lista-produtos-actions botoes-lado-a-lado">
+          <button type="button" id="btn-selecionar-todos-produtos" class="btn btn-secondary">Selecionar Todos</button>
+          <button type="button" id="btn-deselecionar-todos-produtos" class="btn btn-secondary">Desmarcar Todos</button>
+          <button type="button" id="btn-excluir-selecionados-produtos" class="btn btn-danger">Excluir Selecionados</button>
+        </div>
+
+        <div class="lista-produtos-header">
+          <div><input type="checkbox" id="check-todos-produtos"></div>
+          <div>ID</div>
+          <div>Nome</div>
+          <div>Preço</div>
+          <div>Descrição</div>
+          <div>Categoria</div>
+          <div class="acoes">Ações</div>
+        </div>
+
+        <div id="produtos-container"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Modal de seleção de categorias -->
+  <div id="modal-categoria" class="modal-categoria" style="display: none;">
+    <h3 class="titulo-categoria">Escolha a Categoria</h3>
+    <div class="modal-actions botoes-lado-a-lado">
+      <button type="button" id="btn-selecionar-todos" class="btn btn-secondary">Selecionar Todos</button>
+      <button type="button" id="btn-deselecionar-todos" class="btn btn-secondary">Desmarcar Todos</button>
+      <button type="button" id="btn-excluir-selecionados" class="btn btn-danger">Excluir Selecionados</button>
+    </div>
+    <ul id="lista-categorias"></ul>
+    <div class="modal-footer botoes-lado-a-lado">
+      <button type="button" id="btn-fechar-modal" class="btn btn-secondary" onclick="fecharModal()">Fechar</button>
+      <button type="button" id="btn-confirmar-categorias" class="btn btn-primary">Adicionar</button>
+    </div>
+  </div>
+
+
+
+
+
+  <!-- Biblioteca AOS -->
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init({ duration: 2000, disable: 'mobile' });
+  </script>
+
+</body>
+</html>
